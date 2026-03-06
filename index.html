@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>She Made History — Inspiring Indian Women | Women's Day</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:    #c0394b;
+      --blush:   #f5c6cd;
+      --gold:    #c9923f;
+      --cream:   #fdf8f2;
+      --deep:    #1e0a0f;
+      --text:    #2d1a20;
+      --muted:   #7a5560;
+      --border:  #e8d5d9;
+      --card:    #ffffff;
+      --saffron: #e07b39;
+      --green:   #2d6a4f;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+    ::selection { background: var(--rose); color: #fff; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 4px; }
+
+    /* ===== PETALS ANIMATION ===== */
+    .petals { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .petal {
+      position: absolute; top: -30px;
+      width: 12px; height: 16px;
+      background: var(--blush);
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(-30px) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: rgba(253,248,242,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      padding: 0.9rem 0;
+    }
+    .navbar-brand {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.3rem;
+      color: var(--rose) !important;
+    }
+    .nav-link {
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--muted) !important;
+      padding: 0.3rem 0.9rem !important;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--rose) !important; }
+    .navbar-toggler { border-color: var(--border); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1e0a0f 0%, #3d1520 40%, #7a2535 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      position: relative; overflow: hidden;
+      padding: 8rem 1rem 5rem;
+    }
+    .hero-mandala {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .mandala-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,146,63,0.15);
+    }
+    .r1 { width: 300px; height: 300px; animation: rotateSlow 30s linear infinite; }
+    .r2 { width: 500px; height: 500px; border-style: dashed; animation: rotateSlow 50s linear infinite reverse; }
+    .r3 { width: 700px; height: 700px; animation: rotateSlow 70s linear infinite; border-color: rgba(201,146,63,0.08); }
+    .r4 { width: 900px; height: 900px; border-style: dashed; animation: rotateSlow 90s linear infinite reverse; border-color: rgba(201,146,63,0.05); }
+    @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid rgba(201,146,63,0.5);
+      color: var(--gold);
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: 0.4rem 1.2rem; border-radius: 50px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .hero-date {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem; font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 700; line-height: 1;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-style: italic; color: var(--blush);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease 0.35s both;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem; line-height: 1.8;
+      max-width: 580px; margin: 0 auto 2.5rem;
+      animation: fadeUp 0.8s ease 0.5s both;
+    }
+    .hero-scroll {
+      animation: fadeUp 0.8s ease 0.7s both;
+    }
+    .scroll-btn {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .scroll-btn:hover { color: var(--gold); }
+    .scroll-btn i { animation: bounce 1.5s ease-in-out infinite; font-size: 1.2rem; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+    /* india flag line */
+    .flag-strip {
+      height: 5px;
+      background: linear-gradient(90deg, #ff9933 33%, #ffffff 33%, #ffffff 66%, #138808 66%);
+      position: relative;
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 5.5rem 0; position: relative; }
+    .sec-label {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .sec-label::before { content:''; width:30px; height:2px; background:var(--rose); }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--text);
+    }
+    .sec-title em { color: var(--rose); font-style: italic; }
+    .sec-divider { width: 50px; height: 3px; background: linear-gradient(90deg, var(--rose), var(--gold)); border-radius: 2px; margin: 1rem 0 0.5rem; }
+    .sec-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.8; font-weight: 400; max-width: 600px; }
+
+    /* ===== INTRO / WOMEN'S DAY MEANING ===== */
+    .intro-section { background: #fff; }
+    .intro-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-style: italic; font-weight: 600;
+      color: var(--text);
+      border-left: 4px solid var(--rose);
+      padding: 1rem 0 1rem 1.75rem;
+      line-height: 1.5;
+      margin: 2rem 0;
+    }
+    .intro-quote span { color: var(--rose); }
+    .stat-box {
+      background: linear-gradient(135deg, var(--rose), #8b1a2a);
+      border-radius: 16px; padding: 2rem 1.5rem;
+      text-align: center; color: #fff;
+      transition: transform 0.3s;
+    }
+    .stat-box:hover { transform: translateY(-5px); }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; }
+    .stat-lbl { font-size: 0.82rem; opacity: 0.8; margin-top: 0.3rem; letter-spacing: 0.5px; }
+
+    /* ===== FEATURED — SINDHUTAI ===== */
+    .sindhutai-section { background: linear-gradient(160deg, #1e0a0f 0%, #3d1520 100%); color: #fff; overflow: hidden; }
+    .featured-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201,146,63,0.15);
+      border: 1px solid rgba(201,146,63,0.4);
+      color: var(--gold);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+    .sindhutai-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700; line-height: 1;
+      color: #fff; margin-bottom: 0.5rem;
+    }
+    .sindhutai-name em { color: var(--gold); font-style: italic; }
+    .sindhutai-title {
+      font-size: 1rem; font-weight: 600; color: var(--blush);
+      letter-spacing: 1px; margin-bottom: 1.5rem;
+    }
+    .sindhutai-body { color: rgba(255,255,255,0.75); font-size: 0.93rem; line-height: 1.9; margin-bottom: 1rem; }
+    .sindhutai-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-style: italic;
+      color: var(--gold); border-left: 3px solid var(--gold);
+      padding: 0.75rem 0 0.75rem 1.25rem;
+      margin: 1.5rem 0;
+      line-height: 1.5;
+    }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+      width: 2px; background: rgba(201,146,63,0.3);
+    }
+    .tl-item { position: relative; padding-bottom: 1.5rem; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -1.67rem; top: 5px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 0 3px rgba(201,146,63,0.2);
+    }
+    .tl-year { font-size: 0.7rem; font-weight: 700; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+    .tl-text { font-size: 0.88rem; color: rgba(255,255,255,0.7); margin-top: 0.2rem; line-height: 1.6; }
+
+    /* ===== FEATURED IMAGE FRAME ===== */
+    .sindhutai-img-frame {
+      width: 100%; max-width: 360px; margin: 0 auto;
+      aspect-ratio: 3/4;
+      border-radius: 20px;
+      display: flex; align-items: flex-end; justify-content: center;
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(201,146,63,0.25);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      background: #3d1520;
+    }
+    .sindhutai-img-frame img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      display: block;
+    }
+    .sindhutai-frame-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      padding: 1.25rem;
+      border-top: 1px solid rgba(201,146,63,0.3);
+      z-index: 2;
+    }
+    .sindhutai-frame-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 700; color: #fff;
+    }
+    .sindhutai-frame-sub { font-size: 0.72rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-top: 0.2rem; }
+    .award-chip {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(201,146,63,0.12);
+      border: 1px solid rgba(201,146,63,0.3);
+      color: var(--gold);
+      font-size: 0.72rem; font-weight: 600;
+      padding: 0.3rem 0.8rem; border-radius: 50px;
+      margin: 0.2rem;
+    }
+    .sindhutai-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin: 1.5rem 0; }
+    .ss-item { text-align: center; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; }
+    .ss-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold); }
+    .ss-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+
+    /* ===== WOMEN CARDS ===== */
+    .women-section { background: var(--cream); }
+    .woman-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.35s;
+      height: 100%;
+      box-shadow: 0 4px 20px rgba(192,57,75,0.06);
+    }
+    .woman-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(192,57,75,0.15); border-color: rgba(192,57,75,0.3); }
+    .woman-thumb {
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .woman-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .woman-card:hover .woman-thumb img { transform: scale(1.05); }
+    .woman-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.25) 100%);
+      z-index: 1;
+    }
+    .woman-era {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
+      color: #fff; font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 0.25rem 0.7rem; border-radius: 50px;
+      z-index: 2;
+    }
+    /* fallback gradient backgrounds shown while image loads */
+    .bg-sindhutai { background: linear-gradient(135deg, #7a2535, #c0394b); }
+    .bg-kalpana   { background: linear-gradient(135deg, #1a3a5c, #2d7dd2); }
+    .bg-mary      { background: linear-gradient(135deg, #2d5016, #5a9e2f); }
+    .bg-rani      { background: linear-gradient(135deg, #4a2060, #8b3fa8); }
+    .bg-sarojini  { background: linear-gradient(135deg, #c9923f, #e07b39); }
+    .bg-indira    { background: linear-gradient(135deg, #1e3a5c, #3a7abf); }
+    .bg-mother    { background: linear-gradient(135deg, #3d1520, #8b3a4a); }
+    .bg-ms        { background: linear-gradient(135deg, #1a3d2b, #2d8a5a); }
+    .bg-savitri   { background: linear-gradient(135deg, #7b3f00, #c97b30); }
+    .bg-sindhu    { background: linear-gradient(135deg, #1a3a5c, #e63946); }
+
+    .woman-body { padding: 1.5rem; }
+    .woman-field {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 0.4rem;
+    }
+    .woman-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.15rem; line-height: 1.2;
+    }
+    .woman-years { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .woman-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+    .woman-achievements { list-style: none; padding: 0; margin-bottom: 1rem; }
+    .woman-achievements li {
+      font-size: 0.8rem; color: var(--muted);
+      padding: 0.25rem 0 0.25rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .woman-achievements li:last-child { border-bottom: none; }
+    .woman-achievements li::before { content: '✦'; color: var(--gold); position: absolute; left: 0; font-size: 0.6rem; top: 0.4rem; }
+    .woman-tag {
+      display: inline-block;
+      background: rgba(192,57,75,0.08);
+      color: var(--rose);
+      font-size: 0.68rem; font-weight: 600;
+      padding: 0.2rem 0.6rem; border-radius: 50px;
+      margin: 0.15rem;
+    }
+
+    /* ===== QUOTE WALL ===== */
+    .quotes-section { background: linear-gradient(160deg, #fdf0f2 0%, #fff5f0 100%); }
+    .q-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      height: 100%;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .q-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(192,57,75,0.1); }
+    .q-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem; line-height: 1;
+      color: var(--blush);
+      position: absolute; top: 0.5rem; left: 1rem;
+    }
+    .q-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-style: italic;
+      color: var(--text); line-height: 1.6;
+      padding-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .q-author { font-size: 0.8rem; font-weight: 700; color: var(--rose); letter-spacing: 1px; text-transform: uppercase; }
+    .q-role { font-size: 0.72rem; color: var(--muted); }
+
+    /* ===== TIMELINE section ===== */
+    .history-section { background: #fff; }
+    .h-timeline { position: relative; padding-left: 3rem; max-width: 700px; }
+    .h-timeline::before {
+      content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--rose), var(--gold));
+    }
+    .h-item {
+      display: flex; align-items: flex-start;
+      margin-bottom: 2.5rem;
+      position: relative;
+      flex-direction: row !important;
+    }
+    .h-item:nth-child(odd) { flex-direction: row !important; }
+    .h-content {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      transition: all 0.3s;
+    }
+    .h-content:hover { border-color: var(--rose); box-shadow: 0 8px 30px rgba(192,57,75,0.1); }
+    .h-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--rose); border: 3px solid #fff;
+      box-shadow: 0 0 0 3px var(--rose);
+      flex-shrink: 0;
+      margin: 0.35rem 1.25rem 0 0;
+      position: absolute;
+      left: -2.35rem;
+      z-index: 1;
+    }
+    .h-year { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--rose); }
+    .h-woman { font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 0.25rem; }
+    .h-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(160deg, #1e0a0f 0%, #3d1520 50%, #7a2535 100%);
+      text-align: center; padding: 5rem 0;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700; color: #fff; margin-bottom: 1rem;
+    }
+    .cta-title em { color: var(--gold); font-style: italic; }
+    .cta-sub { color: rgba(255,255,255,0.6); max-width: 500px; margin: 0 auto 2rem; line-height: 1.8; }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold), var(--saffron));
+      color: #fff; font-weight: 700; font-size: 0.9rem;
+      padding: 0.85rem 2.5rem; border-radius: 50px;
+      text-decoration: none; letter-spacing: 0.5px;
+      transition: all 0.3s;
+      box-shadow: 0 6px 25px rgba(201,146,63,0.4);
+    }
+    .cta-btn:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 12px 35px rgba(201,146,63,0.5); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--deep);
+      padding: 2rem 0;
+      text-align: center;
+    }
+    footer p { font-size: 0.85rem; color: rgba(255,255,255,0.35); }
+    footer span { color: var(--gold); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity:0; transform:translateY(28px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in { opacity:1; transform:none; }
+    .rl { opacity:0; transform:translateX(-28px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .rl.in { opacity:1; transform:none; }
+    .rr { opacity:0; transform:translateX(28px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .rr.in { opacity:1; transform:none; }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+    .d4{transition-delay:.4s} .d5{transition-delay:.5s} .d6{transition-delay:.6s}
+
+    @media (max-width:767px) {
+      .h-timeline::before { left: 20px; }
+      .h-item, .h-item:nth-child(odd) { flex-direction: column; align-items: flex-start; padding-left: 3rem; }
+      .h-content { width: 100%; }
+      .h-dot { position: absolute; left: 12px; margin: 0; }
+      .h-item { position: relative; }
+      .sindhutai-stats { grid-template-columns: repeat(3,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Petals -->
+<div class="petals" id="petals"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">🌸 SheInspires</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <i class="fas fa-bars" style="color:var(--rose)"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+      <ul class="navbar-nav gap-1 align-items-center">
+        <li><a class="nav-link" href="#sindhutai">Sindhutai</a></li>
+        <li><a class="nav-link" href="#women">Inspiring Women</a></li>
+        <li><a class="nav-link" href="#quotes">Quotes</a></li>
+        <li><a class="nav-link" href="#history">Timeline</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-mandala">
+    <div class="mandala-ring r1"></div>
+    <div class="mandala-ring r2"></div>
+    <div class="mandala-ring r3"></div>
+    <div class="mandala-ring r4"></div>
+  </div>
+  <div class="container position-relative">
+    <div class="hero-tag">🌸 International Women's Day · 8 March</div>
+    <div class="hero-date">Celebrating the strength of Indian women</div>
+    <h1 class="hero-title">She Made<br><em>History</em></h1>
+    <p class="hero-subtitle">Inspiring Indian Women Who Changed the World</p>
+    <p class="hero-desc">From the streets of Maharashtra to the corridors of power, from science labs to battlefields — Indian women have shaped every era. This Women's Day, we honour their extraordinary courage.</p>
+    <div class="hero-scroll">
+      <a href="#intro" class="scroll-btn">
+        <span>Explore Their Stories</span>
+        <i class="fas fa-chevron-down"></i>
+      </a>
+    </div>
+  </div>
+</section>
+<div class="flag-strip"></div>
+
+<!-- INTRO -->
+<section class="intro-section" id="intro">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 rl">
+        <div class="sec-label">Women's Day</div>
+        <h2 class="sec-title">Why We <em>Celebrate</em></h2>
+        <div class="sec-divider"></div>
+        <div class="intro-quote">"A woman is the full circle. Within her is the power to <span>create, nurture, and transform.</span>"</div>
+        <p class="sec-sub">International Women's Day on March 8 celebrates the social, economic, cultural, and political achievements of women. In India, this day holds special meaning — honouring women who defied norms, broke barriers, and built a better nation for all.</p>
+      </div>
+      <div class="col-lg-6 rr">
+        <div class="row g-3">
+          <div class="col-6 reveal d1"><div class="stat-box"><div class="stat-num">100+</div><div class="stat-lbl">Years of Women's Day</div></div></div>
+          <div class="col-6 reveal d2"><div class="stat-box" style="background:linear-gradient(135deg,var(--gold),var(--saffron))"><div class="stat-num">8</div><div class="stat-lbl">Iconic Indian Women Honoured</div></div></div>
+          <div class="col-6 reveal d3"><div class="stat-box" style="background:linear-gradient(135deg,var(--green),#52b788)"><div class="stat-num">1500+</div><div class="stat-lbl">Children raised by Sindhutai</div></div></div>
+          <div class="col-6 reveal d4"><div class="stat-box" style="background:linear-gradient(135deg,#4a2060,#8b3fa8)"><div class="stat-num">700+</div><div class="stat-lbl">Awards won by Sindhutai</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SINDHUTAI SAPKAL — FEATURED -->
+<section class="sindhutai-section" id="sindhutai">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal text-center">
+        <div class="sindhutai-img-frame">
+          <img 
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwg0vurdR5jIg_as6fGGJ_GdvWZk8XD5kLSAa9gT4F2SnBabKe7elt9U8DtRNrek9_JMLEttKT88_2RPz6x9QccK6ROn0Al640Qyz25mIxYg&s=10" 
+            alt="Sindhutai Sapkal — Mother of Orphans"
+            onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#7a2535,#c0394b)'; this.parentElement.insertAdjacentHTML('afterbegin','<div style=\'position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:6rem;\'>👩‍🍼</div>');"
+          />
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, rgba(192,57,75,0.1), transparent 60%);z-index:1;pointer-events:none;"></div>
+          <div class="sindhutai-frame-label">
+            <div class="sindhutai-frame-name">Sindhutai Sapkal</div>
+            <div class="sindhutai-frame-sub">Mother of Orphans · Padma Shri 2021</div>
+          </div>
+        </div>
+        <div class="sindhutai-stats mt-4">
+          <div class="ss-item"><div class="ss-num">1500+</div><div class="ss-lbl">Children Raised</div></div>
+          <div class="ss-item"><div class="ss-num">700+</div><div class="ss-lbl">Awards</div></div>
+          <div class="ss-item"><div class="ss-num">6</div><div class="ss-lbl">Orphanages</div></div>
+        </div>
+        <div class="mt-3">
+          <span class="award-chip"><i class="fas fa-award"></i> Padma Shri 2021</span>
+          <span class="award-chip"><i class="fas fa-star"></i> Nari Shakti Puraskar</span>
+          <span class="award-chip"><i class="fas fa-graduation-cap"></i> D.Litt Honorary</span>
+          <span class="award-chip"><i class="fas fa-film"></i> Biopic 2010</span>
+        </div>
+      </div>
+      <div class="col-lg-7 rr">
+        <div class="featured-tag"><i class="fas fa-star"></i> Featured Woman of the Year</div>
+        <h2 class="sindhutai-name">Sindhutai<br><em>Sapkal</em></h2>
+        <p class="sindhutai-title">🌸 "Mai" — Mother of Orphans · Social Worker · Padma Shri Awardee</p>
+        <p class="sindhutai-body">Born on 14 November 1948 in the Wardha district of Maharashtra as an unwanted child nicknamed "Chindhi" (torn piece of cloth), Sindhutai Sapkal rose from unimaginable hardship to become one of India's most revered social workers.</p>
+        <p class="sindhutai-body">Married at age 12 to a man 20 years older, and thrown out of her home while pregnant, she gave birth alone in a cowshed — and refused to let that be her end. Instead, she transformed her pain into purpose.</p>
+        <div class="sindhutai-quote">"I am there for all those who have no one."</div>
+        <p class="sindhutai-body">She began begging to survive, but when she saw orphaned children abandoned on the streets, she took them in. One by one, she became "Mai" — mother — to over 1,500 orphaned children. She built 6 orphanages across Maharashtra and used all her award money to buy land for her children. She even gave away her own biological daughter to ensure she showed no partiality.</p>
+        <p class="sindhutai-body">In 2021, the Government of India honoured her with the Padma Shri. She passed away on 4 January 2022 — but her love lives on in the hearts of 1,500+ children who call her "Mai".</p>
+        <div style="margin-top:1.5rem;">
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-year">1948</div><div class="tl-text">Born in Wardha, Maharashtra — an "unwanted" daughter</div></div>
+            <div class="tl-item"><div class="tl-year">1960</div><div class="tl-text">Married at age 12 to Shrihari Sapkal, 20 years her senior</div></div>
+            <div class="tl-item"><div class="tl-year">1968</div><div class="tl-text">Abandoned while pregnant; gave birth alone in a cowshed</div></div>
+            <div class="tl-item"><div class="tl-year">1970</div><div class="tl-text">Founded her first ashram in Chikhaldara, Amravati</div></div>
+            <div class="tl-item"><div class="tl-year">2010</div><div class="tl-text">Marathi biopic "Mee Sindhutai Sapkal" selected for 54th London Film Festival</div></div>
+            <div class="tl-item"><div class="tl-year">2021</div><div class="tl-text">Awarded Padma Shri by the Government of India</div></div>
+            <div class="tl-item"><div class="tl-year">2022</div><div class="tl-text">Passed away at 73, leaving behind 1,500+ children who call her Mai</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER INSPIRING WOMEN -->
+<section class="women-section" id="women">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-label mx-auto" style="justify-content:center"><span>Women Who Made History</span></div>
+      <h2 class="sec-title">More <em>Inspiring</em> Indian Women</h2>
+      <div class="sec-divider mx-auto"></div>
+      <p class="sec-sub mx-auto mt-2">Women across centuries who defied the odds and changed India forever</p>
+    </div>
+    <div class="row g-4">
+
+      <!-- Kalpana Chawla -->
+      <div class="col-lg-4 col-md-6 reveal d1">
+        <div class="woman-card">
+          <div class="woman-thumb bg-kalpana">
+            <img 
+              src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRLlMRCTq0QAt_0j433YOx6sW-ZnC4-CFHd_465epOjNwkZ2VL05yL-3jd4OwMCstTV4GvYKGXgEl9_4we31dz1AaBOhVi2Qs2eVTr9BbAU-ynU-m2WfnNYXqIqlaTJ17CoRCL8kflj3Yg&s=19" 
+              alt="Kalpana Chawla"
+              onerror="this.outerHTML='<span style=\'font-size:4.5rem;\'>🚀</span>';"
+            />
+            <div class="woman-era">1961–2003</div>
+          </div>
+          <div class="woman-body">
+            <div class="woman-field">Astronaut · Scientist</div>
+            <h3 class="woman-name">Kalpana Chawla</h3>
+            <p class="woman-years">Born: 17 March 1961, Karnal, Haryana</p>
+            <p class="woman-desc">The first woman of Indian origin to go to space. She broke every barrier to reach the stars, inspiring millions of girls to dream beyond the sky.</p>
+            <ul class="woman-achievements">
+              <li>First Indian-American woman in space (1997)</li>
+              <li>Flew on Space Shuttle Columbia twice</li>
+              <li>Congressional Space Medal of Honor (posthumous)</li>
+            </ul>
+            <span class="woman-tag">Space Pioneer</span>
+            <span class="woman-tag">NASA Astronaut</span>
+            <span class="woman-tag">First Indian Woman in Space</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mary Kom -->
+      <div class="col-lg-4 col-md-6 reveal d2">
+        <div class="woman-card">
+          <div class="woman-thumb bg-mary">
+            <img 
+              src="https://content.wforwoman.com/wp-content/uploads/2016/03/mary-kom.jpeg" 
+              alt="Mary Kom"
+              onerror="this.outerHTML='<span style=\'font-size:4.5rem;\'>🥊</span>';"
+            />
+            <div class="woman-era">Born 1983</div>
+          </div>
+          <div class="woman-body">
+            <div class="woman-field">Boxing Champion</div>
+            <h3 class="woman-name">Mary Kom</h3>
+            <p class="woman-years">Born: 1 March 1983, Manipur</p>
+            <p class="woman-desc">A mother of three and six-time world boxing champion from Manipur, known as "Magnificent Mary." She proved that motherhood and Olympic glory can coexist.</p>
+            <ul class="woman-achievements">
+              <li>6× World Amateur Boxing Champion</li>
+              <li>Olympic Bronze Medal – London 2012</li>
+              <li>Padma Bhushan & Padma Vibhushan</li>
+            </ul>
+            <span class="woman-tag">6× World Champion</span>
+            <span class="woman-tag">Olympic Medalist</span>
+            <span class="woman-tag">Padma Bhushan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rani Lakshmibai -->
+      <div class="col-lg-4 col-md-6 reveal d3">
+        <div class="woman-card">
+          <div class="woman-thumb bg-rani">
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Rani_of_jhansi.jpg" 
+              alt="Rani Lakshmibai"
+              onerror="this.outerHTML='<span style=\'font-size:4.5rem;\'>⚔️</span>';"
+            />
+            <div class="woman-era">1828–1858</div>
+          </div>
+          <div class="woman-body">
+            <div class="woman-field">Freedom Fighter · Warrior Queen</div>
+            <h3 class="woman-name">Rani Lakshmibai</h3>
+            <p class="woman-years">Born: 19 November 1828, Varanasi</p>
+            <p class="woman-desc">The fearless Queen of Jhansi who led her troops into battle against the British in the 1857 uprising. A symbol of bravery and resistance for all of India.</p>
+            <ul class="woman-achievements">
+              <li>Led Jhansi uprising of 1857</li>
+              <li>Fought British East India Company</li>
+              <li>Died on the battlefield — a warrior till the end</li>
+            </ul>
+            <span class="woman-tag">Warrior Queen</span>
+            <span class="woman-tag">1857 Freedom Fighter</span>
+            <span class="woman-tag">National Hero</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sarojini Naidu -->
+      <div class="col-lg-4 col-md-6 reveal d1">
+        <div class="woman-card">
+          <div class="woman-thumb bg-sarojini">
+            <img 
+              src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/201702/sarojini-naidu-647_021317111827.jpg?size=1200:675" 
+              alt="Sarojini Naidu"
+              onerror="this.outerHTML='<span style=\'font-size:4.5rem;\'>🌹</span>';"
+            />
+            <div class="woman-era">1879–1949</div>
+          </div>
+          <div class="woman-body">
+            <div class="woman-field">Poet · Freedom Fighter · Politician</div>
+            <h3 class="woman-name">Sarojini Naidu</h3>
+            <p class="woman-years">Born: 13 February 1879, Hyderabad</p>
+            <p class="woman-desc">Known as the "Nightingale of India," she was a poet, freedom fighter, and the first Indian woman to become President of the Indian National Congress.</p>
+            <ul class="woman-achievements">
+              <li>First Indian woman President of INC</li>
+              <li>First woman Governor of an Indian state (UP)</li>
+              <li>Participated in the Salt March with Gandhi</li>
+            </ul>
+            <span class="woman-tag">Nightingale of India</span>
+            <span class="woman-tag">INC President</span>
+            <span class="woman-tag">Poet</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indira Gandhi -->
+      <div class="col-lg-4 col-md-6 reveal d2">
+        <div class="woman-card">
+          <div class="woman-thumb bg-indira">
+            <img 
+              src="https://res.cloudinary.com/dkplc2mbj/image/upload/v1669968641/Indira_Gandhi_Congress_Sandesh_98bd8655c5.jpg" 
+              alt="Indira Gandhi"
+              onerror="this.outerHTML='<span style=\'font-size:4.5rem;\'>🇮🇳</span>';"
+            />
+            <div class="woman-era">1917–1984</div>
+          </div>
+          <div class="woman-body">
+            <div class="woman-field">Prime Minister · Statesperson</div>
+            <h3 class="woman-name">Indira Gandhi</h3>
+            <p class="woman-years">Born: 19 November 1917, Allahabad</p>
+            <p class="woman-desc">India's first and only female Prime Minister, who led the nation through multiple crises, wars, and transformation. Time magazine named her Woman of the Millennium.</p>
+            <ul class="woman-achievements">
+              <li>First (and only) female PM of India</li>
+              <li>Led India to victory in the 1971 war</li>
+              <li>Bharat Ratna — India's highest civilian award</li>
+            </ul>
+            <span class="woman-tag">Iron Lady</span>
+            <span class="woman-tag">Bharat Ratna</span>
+            <span class="woman-tag">Prime Minister</span>
+          </div>
+        </div>
+      </div>
+
+
+     
+
+      <!-- Savitribai Phule -->
+      <div class="col-lg-4 col-md-6 reveal d2">
+        <div class="woman-card">
+          <div class="woman-thumb bg-savitri">
+            <img 
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjV4dn2fBFcsa6-gri-wRq2-7WoAUctOIAmA&s" 
+              alt="Savitribai Phule"
+              onerror="this.outerHTML='<span style=\'font-size:4.5rem;\'>📚</span>';"
+            />
+            <div class="woman-era">1831–1897</div>
+          </div>
+          <div class="woman-body">
+            <div class="woman-field">Educator · Social Reformer</div>
+            <h3 class="woman-name">Savitribai Phule</h3>
+            <p class="woman-years">Born: 3 January 1831, Maharashtra</p>
+            <p class="woman-desc">India's first female teacher who opened the first school for girls in 1848 despite facing violent opposition. She transformed India's education landscape forever.</p>
+            <ul class="woman-achievements">
+              <li>Opened India's first school for girls (1848)</li>
+              <li>Pioneer of women's education in India</li>
+              <li>Fought for widow remarriage & caste equality</li>
+            </ul>
+            <span class="woman-tag">First Female Teacher</span>
+            <span class="woman-tag">Education Pioneer</span>
+            <span class="woman-tag">Social Reformer</span>
+          </div>
+        </div>
+      </div>
+
+     
+
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="quotes-section" id="quotes">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-label mx-auto" style="justify-content:center"><span>Words of Wisdom</span></div>
+      <h2 class="sec-title">Their <em>Words</em> Live On</h2>
+      <div class="sec-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal d1">
+        <div class="q-card">
+          <p class="q-text">Do not fear small crises, instead embrace them and learn from them.</p>
+          <div class="q-author">Sindhutai Sapkal</div>
+          <div class="q-role">Mother of Orphans · Padma Shri</div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal d2">
+        <div class="q-card">
+          <p class="q-text">The sky is not my limit... I am.</p>
+          <div class="q-author">Kalpana Chawla</div>
+          <div class="q-role">Astronaut · First Indian Woman in Space</div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal d3">
+        <div class="q-card">
+          <p class="q-text">If I fell, at least I would fall with my sword in hand.</p>
+          <div class="q-author">Rani Lakshmibai</div>
+          <div class="q-role">Warrior Queen of Jhansi</div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal d1">
+        <div class="q-card">
+          <p class="q-text">We can do no great things — only small things with great love.</p>
+          <div class="q-author">Mother Teresa</div>
+          <div class="q-role">Nobel Peace Prize Laureate</div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal d2">
+        <div class="q-card">
+          <p class="q-text">You cannot shake hands with a clenched fist.</p>
+          <div class="q-author">Indira Gandhi</div>
+          <div class="q-role">Prime Minister of India</div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal d3">
+        <div class="q-card">
+          <p class="q-text">When you educate a woman, you educate a nation. Give women their rights.</p>
+          <div class="q-author">Savitribai Phule</div>
+          <div class="q-role">India's First Female Teacher</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY TIMELINE -->
+<section class="history-section" id="history">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-label mx-auto" style="justify-content:center"><span>Through the Ages</span></div>
+      <h2 class="sec-title">A Timeline of <em>Firsts</em></h2>
+      <div class="sec-divider mx-auto"></div>
+      <p class="sec-sub mx-auto mt-2">Milestones by Indian women that made history</p>
+    </div>
+    <div class="h-timeline">
+      <div class="h-item reveal">
+        <div class="h-dot"></div>
+        <div class="h-content"><div class="h-year">1848</div><div class="h-woman">Savitribai Phule</div><div class="h-desc">Opens India's first school for girls in Pune, revolutionising women's education despite violent opposition.</div></div>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-dot"></div>
+        <div class="h-content"><div class="h-year">1857</div><div class="h-woman">Rani Lakshmibai of Jhansi</div><div class="h-desc">Leads her army against British forces in the First War of Independence — India's most iconic warrior woman.</div></div>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-dot"></div>
+        <div class="h-content"><div class="h-year">1925</div><div class="h-woman">Sarojini Naidu</div><div class="h-desc">Becomes the first Indian woman to serve as President of the Indian National Congress.</div></div>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-dot"></div>
+        <div class="h-content"><div class="h-year">1966</div><div class="h-woman">Indira Gandhi</div><div class="h-desc">Becomes India's first and only female Prime Minister — one of the most powerful leaders of the 20th century.</div></div>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-dot"></div>
+        <div class="h-content"><div class="h-year">1979</div><div class="h-woman">Mother Teresa</div><div class="h-desc">Awarded the Nobel Peace Prize for her lifetime of service to the poorest of the poor in Kolkata.</div></div>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-dot"></div>
+        <div class="h-content"><div class="h-year">1997</div><div class="h-woman">Kalpana Chawla</div><div class="h-desc">Becomes the first woman of Indian origin to travel to space aboard NASA's Space Shuttle Columbia.</div></div>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-dot"></div>
+        <div class="h-content"><div class="h-year">2021</div><div class="h-woman">Sindhutai Sapkal</div><div class="h-desc">Awarded the Padma Shri for raising 1,500+ orphaned children across Maharashtra over five decades.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container position-relative">
+    <div class="hero-mandala" style="opacity:0.3">
+      <div class="mandala-ring r1"></div>
+      <div class="mandala-ring r2"></div>
+    </div>
+    <h2 class="cta-title reveal">Celebrate Every <em>Woman</em></h2>
+    <p class="cta-sub reveal">Behind every great nation are countless women who gave their sweat, tears, dreams, and courage — known and unknown. This Women's Day, honour the women in your life.</p>
+    <a href="#home" class="cta-btn reveal">🌸 Share Their Stories</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>🌸 <span>Happy Women's Day — 8 March</span> 🌸</p>
+    <p style="margin-top:0.4rem">Made with <span>❤️</span> in honour of India's extraordinary women</p>
+    <p style="margin-top:0.75rem;font-size:0.75rem">Featuring: Sindhutai Sapkal · Kalpana Chawla · Mary Kom · Rani Lakshmibai · Sarojini Naidu · Indira Gandhi · Mother Teresa · M.S. Subbulakshmi · Savitribai Phule · PV Sindhu</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Petals
+  const petalsEl = document.getElementById('petals');
+  const colors = ['#f5c6cd','#ffb3c1','#ffd6df','#ffccd5','#e8a0a8','#fce4ec'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='petal';
+    p.style.cssText=`left:${Math.random()*100}%;width:${8+Math.random()*10}px;height:${12+Math.random()*10}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${5+Math.random()*8}s;animation-delay:${Math.random()*8}s;border-radius:${Math.random()>0.5?'50% 0 50% 0':'0 50% 0 50%'}`;
+    petalsEl.appendChild(p);
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal,.rl,.rr').forEach(el=>obs.observe(el));
+
+  // Navbar scroll
+  window.addEventListener('scroll',()=>{
+    const cur = [...document.querySelectorAll('section[id]')].reduce((c,s)=>window.scrollY>=s.offsetTop-150?s.id:c,'');
+    document.querySelectorAll('.nav-link').forEach(a=>a.style.color=a.getAttribute('href')==='#'+cur?'var(--rose)':'');
+  });
+</script>
+</body>
+</html>
